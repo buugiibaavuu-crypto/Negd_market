@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEGD MARKET — Монголын онлайн зах</title>
+<meta name="description" content="NEGD MARKET — Монголын онлайн худалдааны талбар">
+<style>
+:root{--ink:#171717;--muted:#707070;--line:#e9e9e9;--bg:#f7f7f5;--white:#fff;--accent:#171717}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:21px;font-weight:900;letter-spacing:-1px}.brand span{font-weight:400;color:#777}
+nav{display:flex;gap:20px;align-items:center}nav a{color:inherit;text-decoration:none;font-size:14px}
+.btn{border:0;border-radius:9px;background:var(--ink);color:white;padding:11px 16px;font-weight:700;cursor:pointer}.btn.light{background:white;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:64px 0 46px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:var(--muted);font-weight:800}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-2.5px;max-width:700px;margin:14px 0}
+.hero p{color:var(--muted);max-width:550px;font-size:17px}.hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.searchbar{display:flex;gap:10px;margin:24px 0 18px}.searchbar input{flex:1;min-width:0}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:white;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#777}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 16px;gap:12px}.section-head h2{margin:0;font-size:23px;letter-spacing:-.7px}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;padding:9px 14px;border-radius:99px;cursor:pointer}.chip.active{background:#171717;color:#fff;border-color:#171717}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding-bottom:50px}
+.product{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.photo{height:175px;background:#eee;display:grid;place-items:center;color:#999;font-size:38px}.photo img{width:100%;height:100%;object-fit:cover}.pbody{padding:13px}.pname{font-weight:750;margin:0 0 5px}.price{font-size:17px;font-weight:850}.meta{font-size:12px;color:var(--muted);margin-top:5px}.empty{padding:35px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #ddd;border-radius:12px;grid-column:1/-1}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0 45px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .full{grid-column:1/-1}.notice{background:#f3f3f1;padding:13px 15px;border-radius:9px;color:#555;font-size:13px;margin:14px 0}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.dialog{background:white;border-radius:15px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.dialog h2{margin-top:0}.close{float:right;border:0;background:#eee;border-radius:50%;width:32px;height:32px;cursor:pointer}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:10px}nav a{font-size:12px}.hero{padding:45px 0 30px}}
+@media(max-width:480px){.wrap{padding:0 14px}.top{height:62px}.brand{font-size:18px}nav a:first-child{display:none}.grid{gap:9px}.photo{height:135px}.pbody{padding:10px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand">NEGD <span>MARKET</span></div><nav><a href="#products">Бараа</a><a href="#sell">Бараа зарах</a><button class="btn light" onclick="openCart()">Сагс (<b id="cartCount">0</b>)</button></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">MONGOLIAN ONLINE MARKETPLACE</div><h1>Худалдаа хийх<br>шинэ орон зай.</h1><p>Хэрэгтэй бүхнээ нэг дороос хайж, Монголын худалдагчдаас худалдан аваарай.</p><div class="hero-actions"><a class="btn" href="#products" style="text-decoration:none">Бараа үзэх</a><a class="btn light" href="#sell" style="text-decoration:none">Бараагаа байршуулах</a></div></section>
+<section id="products"><div class="section-head"><h2>Бүх бараа</h2><span class="meta" id="resultCount"></span></div>
+<div class="searchbar"><input id="search" placeholder="Барааны нэрээр хайх..." oninput="render()"><select id="sort" onchange="render()" style="max-width:155px"><option value="new">Шинэ нь эхэндээ</option><option value="low">Үнэ: багаас</option><option value="high">Үнэ: ихээс</option></select></div>
+<div class="categories" id="categories"></div><div class="grid" id="productGrid"></div></section>
+<section id="sell" class="panel"><div class="eyebrow">SELLER CENTER</div><h2>Бараагаа NEGD MARKET-д байршуул</h2><p class="meta">Оруулсан бараа админы зөвшөөрлийн дараа нийтлэгдэнэ. Одоогийн үнэгүй демо дээр бараа энэ төхөөрөмжийн browser-т хадгалагдана.</p>
+<form id="sellForm"><div class="formgrid">
+<input name="name" required placeholder="Барааны нэр">
+<input name="price" required type="number" min="1" placeholder="Үнэ (₮)">
+<select name="category" required><option value="">Ангилал сонгох</option><option>Хувцас</option><option>Цахилгаан бараа</option><option>Гэр ахуй</option><option>Гоо сайхан</option><option>Спорт</option><option>Хүүхдийн бараа</option><option>Бусад</option></select>
+<input name="seller" required placeholder="Худалдагчийн нэр">
+<input class="full" name="image" type="url" placeholder="Зургийн URL (заавал биш)">
+<textarea class="full" name="description" rows="3" placeholder="Барааны тайлбар"></textarea>
+<button class="btn full" type="submit">Хяналтад илгээх</button></div></form><div class="notice">Шимтгэлийн зорилтот нөхцөл: борлуулалтын үнийн 5%-ийг худалдагчийн орлогоос суутгана. Банкны автомат төлбөр холбогдоогүй тул энэ демо бодит мөнгө хүлээн авахгүй.</div></section>
+</main>
+<footer><div class="wrap">© 2026 NEGD MARKET · Монголын онлайн зах <span style="float:right">Үнэгүй эхний хувилбар</span></div></footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<script>
+const seed=[
+{id:1,name:"Minimal hoodie",price:65000,category:"Хувцас",seller:"NEGD demo",description:"Өдөр тутмын энгийн загвар.",emoji:"👕",approved:true},
+{id:2,name:"Wireless headphones",price:89000,category:"Цахилгаан бараа",seller:"NEGD demo",description:"Утасгүй чихэвч.",emoji:"🎧",approved:true},
+{id:3,name:"Ширээний гэрэл",price:42000,category:"Гэр ахуй",seller:"NEGD demo",description:"Ажлын ширээний гэрэл.",emoji:"💡",approved:true},
+{id:4,name:"Спорт цүнх",price:55000,category:"Спорт",seller:"NEGD demo",description:"Дасгал, аялалд тохиромжтой.",emoji:"🎒",approved:true}
+];
+let products=JSON.parse(localStorage.getItem("negdProducts")||"null")||seed;
+let cart=JSON.parse(localStorage.getItem("negdCart")||"[]"), category="Бүгд";
+const cats=["Бүгд","Хувцас","Цахилгаан бараа","Гэр ахуй","Гоо сайхан","Спорт","Хүүхдийн бараа","Бусад"];
+function save(){localStorage.setItem("negdProducts",JSON.stringify(products));localStorage.setItem("negdCart",JSON.stringify(cart));}
+function money(n){return Number(n).toLocaleString("mn-MN")+"₮"}
+function renderCats(){document.getElementById("categories").innerHTML=cats.map(c=>`<button class="chip ${category===c?'active':''}" onclick="category='${c}';render()">${c}</button>`).join("")}
+function render(){renderCats();let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>p.approved&& (category==="Бүгд"||p.category===category)&&(`${p.name} ${p.description||""}`).toLowerCase().includes(q));let sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="new")list.sort((a,b)=>b.id-a.id);
+document.getElementById("resultCount").textContent=list.length+" бараа";document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.image?`<img src="${escapeHtml(p.image)}" alt="">`:p.emoji||"🛍️"}</div><div class="pbody"><p class="pname">${escapeHtml(p.name)}</p><div class="price">${money(p.price)}</div><div class="meta">${escapeHtml(p.category)} · ${escapeHtml(p.seller)}</div><button class="btn" style="width:100%;margin-top:12px" onclick="addCart(${p.id})">Сагсанд нэмэх</button></div></article>`).join(""):'<div class="empty">Одоогоор энэ ангилалд бараа алга.</div>';document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0)}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addCart(id){let x=cart.find(i=>i.id===id);x?x.qty++:cart.push({id,qty:1});save();render();alert("Сагсанд нэмлээ.")}
+function openCart(){let rows=cart.map(i=>{let p=products.find(x=>x.id===i.id);return p?`<p>${escapeHtml(p.name)} × ${i.qty} — <b>${money(p.price*i.qty)}</b></p>`:""}).join("");let total=cart.reduce((s,i)=>s+(products.find(p=>p.id===i.id)?.price||0)*i.qty,0);show(`<h2>Таны сагс</h2>${rows||"<p>Сагс хоосон байна.</p>"}<hr><p>Нийт: <b>${money(total)}</b></p><div class="notice">Энэ демо бодит төлбөр авахгүй. Захиалгыг одоогоор жинхэнэ худалдагчид илгээх боломжгүй.</div><button class="btn" onclick="cart=[];save();render();closeModal()">Сагс цэвэрлэх</button>`)}
+function show(s){document.getElementById("modalContent").innerHTML=s;document.getElementById("modal").classList.add("show")}function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.getElementById("sellForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target);products.push({id:Date.now(),name:f.get("name"),price:Number(f.get("price")),category:f.get("category"),seller:f.get("seller"),image:f.get("image"),description:f.get("description"),approved:false});save();e.target.reset();alert("Бараа хяналтад илгээгдлээ. Админы зөвшөөрөл хүртэл нийтэд харагдахгүй.")});
+render();
+</script>
+</body></html>
